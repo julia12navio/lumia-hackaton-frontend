@@ -1,73 +1,102 @@
-# React + TypeScript + Vite
+# Frontend Web3 Hackathon 🚀
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Una aplicación web moderna construida con **React 18**, **TypeScript** y **Vite** que permite a los usuarios monitorear su consumo de energía, gestionar alertas de presupuesto y administrar su cartera de criptomonedas (BSV).
 
-Currently, two official plugins are available:
+## 📋 Descripción del Proyecto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Esta es una aplicación frontend para un sistema de monitoreo de energía integrado con tecnología blockchain. Los usuarios pueden:
 
-## React Compiler
+- 📊 Visualizar gráficos interactivos de consumo de energía y precios
+- 🔔 Crear y gestionar alertas de presupuesto y consumo
+- 💰 Ver su balance en euros y satoshis (BSV)
+- 👤 Administrar su perfil de usuario
+- 📱 Acceder a un historial de alertas disparadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tecnologías Utilizadas
 
-## Expanding the ESLint configuration
+### Core Framework
+- **React 18** - Librería de UI basada en componentes
+- **TypeScript** - Tipado estático para JavaScript
+- **Vite** - Bundler y dev server ultrarrápido
+- **React Router DOM** - Enrutamiento del lado del cliente
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### UI & Styling
+- **Tailwind CSS** - Framework de CSS utility-first
+- **shadcn/ui** - Componentes de UI accesibles y personalizables
+- **Lucide React** - Iconos SVG de alta calidad
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Data Visualization
+- **Recharts** - Librería de gráficos reactivos para React
+- **Chart.js compatible** - Visualización de datos de consumo
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### State Management & Context
+- **React Context API** - Manejo de estado global
+- **Custom Hooks** - Lógica reutilizable en componentes
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Herramientas de Desarrollo
+- **ESLint** - Linter para código JavaScript/TypeScript
+- **PostCSS** - Procesamiento de CSS
+- **Tailwind Merge** - Manejo inteligente de clases CSS
+- **clsx** - Utilidad para construcción de clases CSS condicionales
+
+## 📦 Instalación
+
+### Requisitos Previos
+- **Node.js** 16.x o superior
+- **npm** o **yarn** como gestor de paquetes
+
+### Pasos de Instalación
+
+1. **Clonar el repositorio**
+```bash
+git clone https://github.com/olixva/hackaton_web3_frontend.git
+cd frontend-app-hackaton
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. **Instalar dependencias**
+```bash
+npm install
+```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. **Iniciar el servidor de desarrollo**
+```bash
+npm run dev
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+La aplicación estará disponible en `http://localhost:5173`
+
+## 🚀 Scripts Disponibles
+
+```bash
+# Iniciar servidor de desarrollo con HMR
+npm run dev
+
+# Compilar para producción
+npm run build
+
+# Previsualizar la compilación de producción
+npm run preview
+
+# Ejecutar linter
+npm run lint
+
+# Ejecutar linter con --fix
+npm run lint:fix
+```
+## 🔌 API Integration
+
+La aplicación se conecta a un backend en `https://hackaton-web3-backend.vercel.app`
+
+
+Repositorio de GitHub del backend: https://github.com/olixva/hackaton_web3_backend
+
+## 🔐 Configuración de Usuario
+
+El proyecto utiliza un ID de usuario de prueba. Para usar tu propio usuario, modifica la constante en `src/constants.ts`:
+
+```typescript
+export class Constants {
+  static userId = "TU_USER_ID_AQUI";
+  static API_URL = "https://tu-api-url.com";
+}
 ```
